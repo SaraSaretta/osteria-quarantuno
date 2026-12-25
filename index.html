@@ -125,20 +125,10 @@
 
 const bgs=document.querySelectorAll('.hero-bg');if(bgs.length>1){let idx=0;setInterval(()=>{bgs[idx].classList.remove('active');idx=(idx+1)%bgs.length;bgs[idx].classList.add('active');},4500);}
 
-/* Lingue: usa il proxy di Google Traduttore (funziona su iPhone, Android e computer) */
-var SITE_HOST='osteriaquarantuno.com';
-function curLang(){
-  var h=location.hostname;
-  if(h.indexOf('translate.goog')!==-1){var m=location.search.match(/[?&]_x_tr_tl=([a-z]{2})/);return m?m[1]:'it';}
-  return 'it';
-}
-function changeLang(lang){
-  var path=location.pathname+location.hash;
-  var q=location.search.replace(/[?&]_x_tr_[a-z]+=[^&]*/g,'').replace(/^&/,'?');
-  if(lang==='it'){location.href='https://'+SITE_HOST+path.replace(/#.*/,'')+(q&&q!=='?'?q:'')+location.hash;return;}
-  var host=SITE_HOST.replace(/-/g,'--').replace(/\./g,'-')+'.translate.goog';
-  var sep=(q&&q!=='?')?'&':'?';
-  location.href='https://'+host+location.pathname+(q&&q!=='?'?q:'')+sep+'_x_tr_sl=it&_x_tr_tl='+lang+'&_x_tr_hl='+lang+'&_x_tr_pto=wapp'+location.hash;
+function changeLang(l){
+  var p=location.pathname.split('/').pop()||'index';
+  var base=p.replace(/\.html$/,'').replace(/-(en|de)$/,'')||'index';
+  location.href=base+(l==='it'?'':'-'+l)+'.html'+location.hash;
 }
 (function(){
   var btn=document.getElementById('langToggle'),menu=document.getElementById('langMenu');
@@ -147,10 +137,10 @@ function changeLang(lang){
     document.addEventListener('click',function(){menu.classList.remove('show');});
     menu.addEventListener('click',function(e){e.stopPropagation();});
   }
-  var l=curLang(),labels={it:'IT',en:'EN',de:'DE',fr:'FR'};
+  var l=(document.documentElement.lang||'it').slice(0,2),labels={it:'IT',en:'EN',de:'DE'};
   var span=document.getElementById('langLabel');if(span)span.textContent=labels[l]||'IT';
   document.querySelectorAll('.lang-dropdown button').forEach(function(b){
-    var on=(b.getAttribute('onclick')||'').indexOf("'"+l+"'")!==-1;b.classList.toggle('active',on);
+    b.classList.toggle('active',(b.getAttribute('onclick')||'').indexOf("'"+l+"'")!==-1);
   });
 })();
 </script></body></html>
