@@ -128,13 +128,17 @@ const bgs=document.querySelectorAll('.hero-bg');if(bgs.length>1){let idx=0;setIn
 function changeLang(l){
   var p=location.pathname.split('/').pop()||'index';
   var base=p.replace(/\.html$/,'').replace(/-(en|de)$/,'')||'index';
+  var m=document.getElementById('langMenu');if(m)m.classList.remove('show');
   location.href=base+(l==='it'?'':'-'+l)+'.html'+location.hash;
 }
 (function(){
   var btn=document.getElementById('langToggle'),menu=document.getElementById('langMenu');
   if(btn&&menu){
     btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();menu.classList.toggle('show');});
-    document.addEventListener('click',function(){menu.classList.remove('show');});
+    var close=function(){menu.classList.remove('show');};
+    document.addEventListener('click',close);
+    document.addEventListener('touchstart',function(e){if(!menu.contains(e.target)&&e.target!==btn&&!btn.contains(e.target))close();},{passive:true});
+    window.addEventListener('pageshow',close);
     menu.addEventListener('click',function(e){e.stopPropagation();});
   }
   var l=(document.documentElement.lang||'it').slice(0,2),labels={it:'IT',en:'EN',de:'DE'};
