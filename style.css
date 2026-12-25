@@ -106,3 +106,7 @@ body{top:0!important}
 
 
 
+
+/* Lingue: selettore fuori dalla barra scorrevole (fix iPhone) */
+.nav>.lang-corner{flex-shrink:0}
+@media(max-width:768px){html,body{overflow-x:clip;max-width:100%}.nav>.lang-corner{position:absolute;top:10px;right:12px;margin:0;z-index:100001}.lang-btn{min-height:34px}.hero h1,.title{overflow-wrap:break-word}}
